@@ -59,7 +59,7 @@ Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects,
 }
 ```
 
-### Examples of damage sources
+### Sources examples
 
 Here are a few examples of what you may put in the `source` property of a condition, and what does it refer to.
 
