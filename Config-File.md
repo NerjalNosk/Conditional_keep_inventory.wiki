@@ -22,8 +22,8 @@ It abides by the JSON structure, with the following construction:
 ## First rules
 
 At the root of the config file are three boolean keys:
-* `enabled` - links to the `conditionalKeepInventory` gamerule. See [gamerules#conditionalKeepInventory](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Gamerules#conditionalkeepinventory)
-* `doVanishingCurse` - links to the `conditionalDoVanishing` gamerule. See [gamerules#conditionalDoVanishing](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Gamerules#conditionaldovanishing)
+* `enabled` - links to the `conditionalKeepInventory` gamerule. See [gamerules#conditionalKeepInventory](../Gamerules#conditionalkeepinventory)
+* `doVanishingCurse` - links to the `conditionalDoVanishing` gamerule. See [gamerules#conditionalDoVanishing](../Gamerules#conditionaldovanishing)
 * `doBackupOnStartup` - links to no gamerule. It tells the mod whether it shall do a backup of the config file when the worl/server starts. See [Config File#backups](#backups)
 
 ## Whitelist and Blacklist
@@ -41,7 +41,7 @@ Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects,
   * **source** _string_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_.
   * **projectile** _string_: the ID of the projectile entity which caused the death, written the same way as the `killer_entity` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
   * **held_item** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.
-  * **dimension** _string_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Command#show) is here to list them for you.
+  * **dimension** _string_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](../Command#show) is here to list them for you.
 
 :warning: Any of the `killer_entity`, `source`, `projectile`, `held_item` or `dimension` properties can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
 
@@ -115,3 +115,9 @@ Here are a few examples of what you may put in the `source` property of a condit
   * _"thorns"_ : And say you wanted to kill it... It really is worse than a cactus.
 
 _Beware! Despite this mod being compatible with about any other mod, only affecting the keepInventory checks, these examples are only vanilla death. Some modded death might require some more complications. I therefore redirect you to the mods' authors to know how do you need to fill up the config if anything isn't working as you expected._
+
+## Backups
+
+This mod includes a config backup module.\
+It allows to, through commands, make backups of the config file or restore them easily, without having to do it manually. This might come it pretty handy when you are OP on a server but don't have access to the files.\
+All backups are stored into one folder: `config/backups/conditionalKeepInventory/`, which is created on any backup creation if it doesn't already exist. As they only are renamed rough copies of the config file from when the backup has been created, you may still be able to access their content manually, if ever you want to manually restore a backup. Just make sure you properly rename the file to `conditionalKeepInventory.json` in the `config/` folder.
