@@ -34,7 +34,7 @@ The `worlds` option has been added in order to list all the IDs of the registere
 ## add
 
 The **`add`** subcommand allows you to add conditions to a config list without having to manually touch the config file.\
-However, the `condition` argument still has to be a JSON condition object, although the Minecraft command parser should tell you if the given argument is valid or not even before executing the command. Read the [condition documentation](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Config-File#condition-structure) to know more about it.\
+However, the `condition` argument still has to be a JSON condition object, although the Minecraft command parser should tell you if the given argument is valid or not even before executing the command. Read the [condition documentation](../Config-File#condition-structure) to know more about it.\
 This subcommand answers you the ID of the newly created condition.
 
 ## edit
@@ -57,7 +57,7 @@ This subcommand is made for interacting with the config file directly from the g
 It accepts the following arguments:
 * `reload` - reloads the config directly from the file, eg. in case you made changes you made changes you don't like.
 * `save` - saves the in-game config to the file, overwriting it ; you might want to give a look at the next argument before doing this recklessly.
-* `backup` - creates a backup of the config file. See [Config File#backups](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Config-File#backups) for more info.\
+* `backup` - creates a backup of the config file. See [Config File#backups](../Config-File#backups) for more info.\
 If it is given the `list` argument, it shall only respond with a list of all the existing backups' IDs.
 * `restoreBackup` - restores the backup file with the given ID, overwriting the actual config file. But beware, it doesn't do an automatic reload from the file! Use `/cki config reload` to load the restored config file.
 * `doStartupBackup` - toggles the config `doBackupOnStartup`, and tells you to which state has it been switched. However, this won't be saved to the file before the world/server stops, so you might want to save it before doing any backup.
