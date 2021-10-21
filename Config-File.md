@@ -1,27 +1,49 @@
 This mod's config file is named `conditionalKeepInventory.json`, located in the `config` folder in the game root directory.
-It abides by the JSON structure, with the following structure:
+It abides by the JSON structure, with the following construction:
 
-### Direct structure
+## File structure
 
-The config contains multiple information:
-  * **enabled** _boolean_: toggles the mod acting upon player death (also linked with the `conditionalKeepInventory` gamerule)
-  * **doVanish** _boolean_: toggles the _Curse of Vanishing_ on death when the player keeps its inventory due to the whitelist (also linked with the `conditionalDoVanishing` gamerule)
-  * **doBackupOnStartup** _boolean_: sets whether the mod shall make a backup of the current config file any time it loads
-  * **whitelist** _list_: list of all the different conditions in which the whitelist event shall be validated
-  * **blacklist** _list_: list of all the different conditions in which the blacklist event shall be validated
+```json
+{
+  "enabled" : true,
+  "doVanishingCurse" : true,
+  "doBackupOnStartup" : false,
+  "whitelist" : [
+    ...
+  ],
+  "blacklist" : [
+    ...
+  ]
+}
+```
 
-### Whitelist/Blacklist structure
+:warning: As the mod updates the config file each time the server/world stops, adding anything to the config file that don't apply to the following rules will systematically be removed.
+
+## First rules
+
+At the root of the config file are three boolean keys:
+* `enabled` - links to the `conditionalKeepInventory` gamerule. See [gamerules#conditionalKeepInventory](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Gamerules#conditionalkeepinventory)
+* `doVanishingCurse` - links to the `conditionalDoVanishing` gamerule. See [gamerules#conditionalDoVanishing](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Gamerules#conditionaldovanishing)
+* `doBackupOnStartup` - links to no gamerule. It tells the mod whether it shall do a backup of the config file when the worl/server starts. See [Config File#backups](#backups)
+
+## Whitelist and Blacklist
+
+Those are two lists in the config file, and the main part of it.\
+  The whitelist is only used when the vanilla `keepInventory` gamerule is set to `false`: it contains the list of conditions which, if any is met on a player death, forces the Keep Inventory for this death.\
+  The blacklist is the exact opposite: when the vanilla `keepInventory` gamerule is set to `true` and any of the contained conditions is met on a player death, the Keep Inventory gets disabled for this death.
+
+## Condition structure
 
 Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects, and shall be composed as follows:
   * **id** _integer_: id of the condition, must be unique for its list. _required_
-  * **toggle** _boolean_: allows turning off a condition without removing it, considered as _true_ if missing
-  * **killer_entity** _string_: the identifier of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). Warning! If left empty (`""`), the death shall not be caused by another entity!
-  * **source** _string_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). Warning! As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_!
-  * **projectile** _string_: the identifier of the projectile entity which caused the death, written the same way as the `killer_entity` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs.
-  * **held_item** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details now.
+  * **toggle** _boolean_: allows turning off a condition without removing it, considered as _true_ if missing.
+  * **killer_entity** _string_: the ID of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). The namespace can be anything, and, according to how Minecraft works, the entity can be vanilla as well as from a mod. E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). If left empty (`""`), the death shall not be caused by another entity.
+  * **source** _string_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_.
+  * **projectile** _string_: the ID of the projectile entity which caused the death, written the same way as the `killer_entity` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
+  * **held_item** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.
+  * **dimension** _string_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](https://github.com/NerjalNosk/Conditional_keep_inventory/wiki/Command#show) is here to list them for you.
 
-**Warning!** Any of the `killer_entity`, `source`, `projectile` or `held_item` can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
-**Warning!** You may add whatever else you want into the file, the mod won't take it in consideration. But as soon as the server shuts down, it will all get deleted as the mod would overwrite the file.
+:warning: Any of the `killer_entity`, `source`, `projectile`, `held_item` or `dimension` properties can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
 
 ### Config file example
 
