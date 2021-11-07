@@ -11,7 +11,7 @@ The command arguments has the following structure:
   * \<list>
     * \<id>
 * add \<list> \<condition>
-* eddit \<list> \<id> \<condition>
+* edit \<list> \<id> \<condition>
 * toggle \<list> \<condition>
 * remove \<list> \<id>
 * config
