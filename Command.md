@@ -1,5 +1,5 @@
 The mod provides a command (and its alias) to allow you to edit the config and interact with the config file at will.\
-That command is `conditionalkeepinventory`, as the name of the mod. But for a more practical use, the `cki` command has been added, which redirects to the initial command.\
+That command is `conditionalkeepinventory`, as the name of the mod. But for a more practical use, the `cki` alias has been added, which redirects to the initial command.\
 Of course, this command is restricted to OP players.
 
 ## Command options
@@ -11,6 +11,7 @@ The command arguments has the following structure:
   * \<list>
     * \<id>
 * add \<list> \<condition>
+* eddit \<list> \<id> \<condition>
 * toggle \<list> \<condition>
 * remove \<list> \<id>
 * config
