@@ -11,6 +11,6 @@ I hereby present you... the **Conditional Keep Inventory** mod!
   This mod intends to let you set a configuration of possible death conditions which, if validated, would either force trigger the KeepInventory, or not disable, going against the vanilla gamerule.
 
 ## Wiki Content
-* [Gamerules](../Gamerules)
-* [Config file](../Config-File)
-* [Command](../Command)
+* [Gamerules](./Gamerules)
+* [Config file](./Config-File)
+* [Command](./Command)
