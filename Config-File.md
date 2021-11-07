@@ -8,6 +8,7 @@ It abides by the JSON structure, with the following construction:
   "enabled" : true,
   "doVanishingCurse" : true,
   "doBackupOnStartup" : false,
+  "version": 1,
   "whitelist" : [
     ...
   ],
@@ -25,6 +26,7 @@ At the root of the config file are three boolean keys:
 * `enabled` - links to the `conditionalKeepInventory` gamerule. See [gamerules#conditionalKeepInventory](../Gamerules#conditionalkeepinventory)
 * `doVanishingCurse` - links to the `conditionalDoVanishing` gamerule. See [gamerules#conditionalDoVanishing](../Gamerules#conditionaldovanishing)
 * `doBackupOnStartup` - links to no gamerule. It tells the mod whether it shall do a backup of the config file when the worl/server starts. See [Config File#backups](#backups)
+* `version` - the config file version. :warning: Do not add, edit nor remove, it is used to handle config files made by and for another mod version. Absent before mod version 1.1.0
 
 ## Whitelist and Blacklist
 
@@ -37,13 +39,19 @@ Those are two lists in the config file, and the main part of it.\
 Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects, and shall be composed as follows:
   * **id** _integer_: id of the condition, must be unique for its list. _required_
   * **toggle** _boolean_: allows turning off a condition without removing it, considered as _true_ if missing.
-  * **killer_entity** _string_: the ID of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). The namespace can be anything, and, according to how Minecraft works, the entity can be vanilla as well as from a mod. E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). If left empty (`""`), the death shall not be caused by another entity.
+  * **attacker** _string_: the ID of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). The namespace can be anything, and, according to how Minecraft works, the entity can be vanilla as well as from a mod. E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). If left empty (`""`), the death shall not be caused by another entity.  *named `killer_entity` before version 1.1.0*
   * **source** _string_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_.
-  * **projectile** _string_: the ID of the projectile entity which caused the death, written the same way as the `killer_entity` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
-  * **held_item** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.
+  * **projectile** _string_: the ID of the projectile entity which caused the death, written the same way as the `attacker` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
+  * **weapon** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.  *named `held_item` before version 1.1.0*
   * **dimension** _string_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](../Command#show) is here to list them for you.
+  * **head** _string_: the identifier of the item in the helmet slot of the player.  *absent before version 1.1.0*
+  * **chest** _string_: the identifier of the item in the chest-plates slot of the player.  *absent before version 1.1.0*
+  * **legs** _string_: the identifier of the item in the leggings slot of the player.  *absent before version 1.1.0*
+  * **feet** _string_: the identifier of the item in the boots slot of the player.  *absent before version 1.1.0*
+  * **hand\_1** _string_: the identifier of the item in selected hotbar slot of the player (main hand).  *absent before version 1.1.0*
+  * **hand\_2** _string_: the identifier of the item on the second_hand slot of the player.  *absent before version 1.1.0*
 
-:warning: Any of the `killer_entity`, `source`, `projectile`, `held_item` or `dimension` properties can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
+:warning: Any of the `attacker`, `source`, `projectile`, `weapon`, `dimension`, `head`, `chest`, `legs`, `feet`, `hand_1` or `hand_2` properties can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
 
 ### Config file example
 
@@ -64,9 +72,9 @@ Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects,
       "id":2,
       "toggle":false,
       "_":"won't trigger no matter what",
-      "killer_entity": "minecraft:skeleton",
+      "attacker": "minecraft:skeleton",
       "projectile": "arrow",
-      "held_item": "bow",
+      "weapon": "bow",
       "_.":"would have triggered only when the player gets shot by an arrow fired by a skeleton holding a bow it its main hand, if the toggle wasn't false"
     }
   ],
