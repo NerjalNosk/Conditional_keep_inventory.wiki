@@ -39,19 +39,20 @@ Those are two lists in the config file, and the main part of it.\
 Any element in the _Whitelist_ or the _Blacklist_ config lists are JSON Objects, and shall be composed as follows:
   * **id** _integer_: id of the condition, must be unique for its list. _required_
   * **toggle** _boolean_: allows turning off a condition without removing it, considered as _true_ if missing.
-  * **attacker** _string_: the ID of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). The namespace can be anything, and, according to how Minecraft works, the entity can be vanilla as well as from a mod. E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). If left empty (`""`), the death shall not be caused by another entity.  *named `killer_entity` before version 1.1.0*
-  * **source** _string_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_.
-  * **projectile** _string_: the ID of the projectile entity which caused the death, written the same way as the `attacker` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
-  * **weapon** _string_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.  *named `held_item` before version 1.1.0*
-  * **dimension** _string_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](../Command#show) is here to list them for you.
-  * **head** _string_: the identifier of the item in the helmet slot of the player.  *absent before version 1.1.0*
-  * **chest** _string_: the identifier of the item in the chest-plates slot of the player.  *absent before version 1.1.0*
-  * **legs** _string_: the identifier of the item in the leggings slot of the player.  *absent before version 1.1.0*
-  * **feet** _string_: the identifier of the item in the boots slot of the player.  *absent before version 1.1.0*
-  * **hand\_1** _string_: the identifier of the item in selected hotbar slot of the player (main hand).  *absent before version 1.1.0*
-  * **hand\_2** _string_: the identifier of the item on the second_hand slot of the player.  *absent before version 1.1.0*
+  * **attacker** _string / list\<string>_: the ID of the entity which killed the player, in the format `"<namespace>:<entity_type>"` (if the namespace is missing, it will be considered as being `minecraft`). The namespace can be anything, and, according to how Minecraft works, the entity can be vanilla as well as from a mod. E.g. `"minecraft:zombie"`, `"horse"` (even though I don't know in which situation would a horse kill you). If left empty (`""`), the death shall not be caused by another entity.  *named `killer_entity` before version 1.1.0*
+  * **source** _string / list\<string>_: the source of death. Although a full list cannot be made, I still can provide a few examples [here](#sources-examples). As a death cause cannot have no source, leaving it empty would result in the same as setting the condition's `toggle` property to _false_.
+  * **projectile** _string / list\<string>_: the ID of the projectile entity which caused the death, written the same way as the `attacker` property. E.g. `"minecraft:arrow"`, `"trident"`, or `"small_fireball"` for the blazes' fireballs. It does as well handle modded projectiles. Leaving this property empty will restrain to deaths not caused by a projectile.
+  * **weapon** _string / list\<string>_: the identifier of the item held by the killer entity (main hand). Can be used to get the killing weapon/item, although with no more details up to this day.  *named `held_item` before version 1.1.0*
+  * **dimension** _string / list\<string>_: the ID of the dimension the player died in. As mods don't make their dimensions ID easily accessible, a [commmand option](../Command#show) is here to list them for you.
+  * **head** _string / list\<string>_: the identifier of the item in the helmet slot of the player.  *absent before version 1.1.0*
+  * **chest** _string / list\<string>_: the identifier of the item in the chest-plates slot of the player.  *absent before version 1.1.0*
+  * **legs** _string / list\<string>_: the identifier of the item in the leggings slot of the player.  *absent before version 1.1.0*
+  * **feet** _string / list\<string>_: the identifier of the item in the boots slot of the player.  *absent before version 1.1.0*
+  * **hand\_1** _string / list\<string>_: the identifier of the item in selected hotbar slot of the player (main hand).  *absent before version 1.1.0*
+  * **hand\_2** _string / list\<string>_: the identifier of the item on the second_hand slot of the player.  *absent before version 1.1.0*
 
 :warning: Any of the `attacker`, `source`, `projectile`, `weapon`, `dimension`, `head`, `chest`, `legs`, `feet`, `hand_1` or `hand_2` properties can be missing from a condition. But a condition with none of them will be purely ignored by the mod (not loaded)
+:warning: As of version 1.1.0, most `string` typed properties can as well be a list of options, which are iterated when checking the condition's validity. The property is validated if at least on element of the list fits the death conditions. Therefore some unwanted combination might occur if you don't take care
 
 ### Config file example
 
